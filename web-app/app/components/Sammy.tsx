@@ -11,7 +11,7 @@ import { useMascotAnimations } from '@/lib/mascotPrefs'
 // O open mouth, D sweat drop. '.' is empty (that's also how the corners
 // get rounded). The rest are accessory colors: W/G chef hat and its shade,
 // N/n/s/L nightcap, highlight, shade and band (c is its pom and stars),
-// Q/q/V pumpkin, rib and stem, R/r/w scarf, shade and stripe, F/f flame and
+// Q/q/V pumpkin, rib and stem, R/r/w/G Santa hat, its shade, fur trim and trim shade, F/f flame and
 // its core.
 const PALETTE: Record<string, string> = {
   Y: '#f7cf5c',
@@ -168,7 +168,7 @@ const SNEEZE_SPRAY: Cell[] = [[19, 7, 'D'], [20, 6, 'D'], [21, 8, 'D']]
 const LIDS: Cell[] = [[10, 5, 'Y'], [11, 5, 'Y'], [15, 5, 'Y'], [16, 5, 'Y']]
 
 // Accessories: at most one, picked from local time and date
-type Accessory = 'chef' | 'nightcap' | 'pumpkin' | 'scarf'
+type Accessory = 'chef' | 'nightcap' | 'pumpkin' | 'santa'
 // Hats sit on the back of his head (row 4, cols 4-9), left of the
 // eyestalks (col 10) with a pixel of sky between, and clear of the face.
 // They're hidden while celebrate/flex sparkles play.
@@ -202,19 +202,16 @@ const ACCESSORIES: Record<Accessory, Cell[]> = {
     'QqQQqQ',
     '.qQQq.',
   ], 3, -1),
-  // December-February: a scarf wrapped round his neck behind the eyes,
-  // its fringed tail flying back over his body (kept away from the mouth
-  // so it can't read as a grin)
-  scarf: shape([
-    '.wRRRRRRR',
-    'w.rrrrrRr',
-    '.......Rr',
-    '.......Rr',
-    '.......Rr',
-    '.......Rr',
-    '.......Rr',
-    '.......Rr',
-  ], 0, 3),
+  // December: a Santa hat on the back of his head, its tip flopping back
+  // to a white pom, with a fur band across his head
+  santa: shape([
+    'ww.......',
+    'wwrRR....',
+    '...rRRR..',
+    '....RRRR.',
+    '...rRRRR.',
+    '...wwwwwG',
+  ], 1, -1),
 }
 // Hats are for the time of day first (they come and go), then the season
 function pickAccessory(d: Date): Accessory | null {
@@ -223,7 +220,7 @@ function pickAccessory(d: Date): Accessory | null {
   if (hour >= 22 || hour < 5) return 'nightcap'
   if (hour >= 6 && hour < 11) return 'chef'
   if (month === 9) return 'pumpkin'
-  if (month === 11 || month <= 1) return 'scarf'
+  if (month === 11) return 'santa'
   return null
 }
 
